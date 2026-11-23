@@ -111,6 +111,107 @@ echo "\nTotal facture : " .
     number_format($facture, 2, ",", " ") . " MAD";
 
 
+
+//Étape 4 — Statistiques et géométrie
+function moyenne(float ...$notes): float {
+    if (count($notes) === 0) {
+        return 0;
+    }
+
+    return array_sum($notes) / count($notes);
+}
+
+function aireCercle(float $rayon): float {
+    return round(M_PI * $rayon * $rayon, 2);
+}
+
+function perimetreCercle(float $rayon): float {
+    return round(2 * M_PI * $rayon, 2);
+}
+
+function celsiusVersFahrenheit(float $c): float {
+    return ($c * 9 / 5) + 32;
+}
+
+function fahrenheitVersCelsius(float $f): float {
+    return ($f - 32) * 5 / 9;
+}
+
+function convertirDevise(float $montant, float $taux): float {
+    return $montant * $taux;
+}
+
+
+//Fonctions à boucle
+
+function factorielle(int $n): int {
+    if ($n < 0) {
+        throw new Exception("le nombre doit être positif");
+    }
+
+    $resultat = 1;
+
+    for ($i = 1; $i <= $n; $i++) {
+        $resultat *= $i;
+    }
+
+    return $resultat;
+}
+
+function fibonacci(int $n): array {
+    $suite = [];
+
+    $a = 0;
+    $b = 1;
+
+    for ($i = 0; $i < $n; $i++) {
+        $suite[] = $a;
+
+        $temp = $a + $b;
+        $a = $b;
+        $b = $temp;
+    }
+
+    return $suite;
+}
+
+function pgcd(int $a, int $b): int {
+    while ($b !== 0) {
+        $temp = $b;
+        $b = $a % $b;
+        $a = $temp;
+    }
+
+    return abs($a);
+}
+
+function puissance(float $x, int $n): float {
+    $resultat = 1;
+
+    for ($i = 0; $i < abs($n); $i++) {
+        $resultat *= $x;
+    }
+
+    if ($n < 0) {
+        return 1 / $resultat;
+    }
+
+    return $resultat;
+}
+
+function puissanceRecursive(float $x, int $n): float {
+    if ($n === 0) {
+        return 1;
+    }
+
+    if ($n < 0) {
+        return 1 / puissanceRecursive($x, -$n);
+    }
+
+    return $x * puissanceRecursive($x, $n - 1);
+}
+
+
 ?>
 
 
